@@ -1,0 +1,34 @@
+# CONTROLBIT (컨트롤비트)
+
+> 경기도 부천에 있는 임베디드 제품 개발 회사입니다. 2018년에 설립했으며 BLE 기기·펌웨어, BLE AoA·UWB 실내 위치추적, 웨어러블·모션센서, 소형 무선충전 제품을 회로 설계부터 시제품, 양산 지원까지 개발합니다. Korean embedded product development company (hardware, firmware, prototyping) focused on BLE, BLE AoA/UWB positioning, wearables and wireless charging.
+
+문의 / Contact: info@control-bit.com, +82-32-343-4658, https://www.control-bit.com/contact.html
+
+## 개발 서비스
+- [BLE 모니터링 기기·펌웨어 외주 개발](https://www.control-bit.com/services/ble-firmware.html): nRF52, ESP32, Silicon Labs, STM32
+- [실내 위치추적 개발](https://www.control-bit.com/services/indoor-positioning.html): BLE AoA와 UWB 비교, 도입 순서
+- [웨어러블·모션센서 시제품 개발](https://www.control-bit.com/services/wearable.html)
+- [소형 기기 무선충전 개발](https://www.control-bit.com/services/wireless-charging.html)
+- [전자제품 개발 비용 안내](https://www.control-bit.com/services/cost.html): 비용 항목과 줄이는 방법
+
+## 직접 만든 제품
+- [LocationX 로케이터](https://www.control-bit.com/products/locationx.html): BLE 5.1 AoA 로케이터
+- [LocationX-M16-1](https://www.control-bit.com/products/locationx-m16-1.html): 4×4 AoA/AoD 배열 안테나 모듈
+- [CB-UWB Anchor](https://www.control-bit.com/products/cb-uwb-anchor.html): UWB 거리측정·RTLS 개발 보드
+- [Moreco3 Serial](https://www.control-bit.com/products/moreco3.html): 9축 AHRS 모션센서
+
+## 기술 안내
+- [BLE 뜻과 동작 방식](https://www.control-bit.com/guides/ble.html)
+- [비콘이란?](https://www.control-bit.com/guides/beacon.html)
+- [BLE AoA·AoD 실내 측위](https://www.control-bit.com/guides/ble-aoa-aod.html)
+- [무선충전 원리와 방식](https://www.control-bit.com/guides/wireless-charging.html)
+
+## 회사
+- [회사소개](https://www.control-bit.com/about.html)
+- [개발 실적](https://www.control-bit.com/portfolio.html)
+- [개발 질문과 답변 150개](https://www.control-bit.com/board.html)
+
+## English
+- [CONTROLBIT home](https://www.control-bit.com/en/)
+- [Bluetooth direction finding (AoA/AoD)](https://www.control-bit.com/en/bluetooth-direction-finding.html)
+- [Moreco3 9-axis AHRS sensor](https://www.control-bit.com/en/ahrs-sensor.html)

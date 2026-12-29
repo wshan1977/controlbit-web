@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>BLE·MCU 펌웨어 개발 외주 (nRF52·ESP32·STM32) | 컨트롤비트</title>
-<meta name="description" content="nRF52, ESP32, Silicon Labs, STM32 펌웨어 개발을 맡아 드립니다. 스마트폰 앱 연동, 저전력, 센서 제어까지 회로와 함께 검토합니다. 의뢰 전에 준비할 자료도 안내합니다." />
+<title>BLE 모니터링 기기·펌웨어 외주 개발 (nRF52·ESP32) | 컨트롤비트</title>
+<meta name="description" content="BLE 모니터링 기기와 펌웨어 외주 개발을 맡아 드립니다. 센서, 게이트웨이, 스마트폰 연동, 회로와 저전력 설계까지 nRF52, ESP32, Silicon Labs, STM32로 개발합니다." />
 <link rel="icon" href="../assets/e7633d_7cc44a5e064d4cef8a2fc5eae155e311.png" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="../assets/style.css" />
-<link rel="stylesheet" href="../assets/inquiry.css?v=13" />
+<link rel="stylesheet" href="../assets/inquiry.css?v=14" />
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.control-bit.com/"}, {"@type": "ListItem", "position": 2, "name": "BLE·MCU 펌웨어 개발 외주", "item": "https://www.control-bit.com/services/ble-firmware.html"}]}, {"@context": "https://schema.org", "@type": "Service", "name": "BLE·MCU 펌웨어 개발 외주", "description": "nRF52, ESP32, Silicon Labs, STM32 펌웨어 개발을 맡아 드립니다. 스마트폰 앱 연동, 저전력, 센서 제어까지 회로와 함께 검토합니다. 의뢰 전에 준비할 자료도 안내합니다.", "url": "https://www.control-bit.com/services/ble-firmware.html", "areaServed": "KR", "provider": {"@type": "Organization", "name": "컨트롤비트", "url": "https://www.control-bit.com/"}}]</script>
+<script src="../assets/analytics.js?v=2"></script>
 <!-- seo -->
 <link rel="canonical" href="https://www.control-bit.com/services/ble-firmware.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="CONTROLBIT" />
 <meta property="og:url" content="https://www.control-bit.com/services/ble-firmware.html" />
-<meta property="og:title" content="BLE·MCU 펌웨어 개발 외주 (nRF52·ESP32·STM32) | 컨트롤비트" />
-<meta property="og:description" content="nRF52, ESP32, Silicon Labs, STM32 펌웨어 개발을 맡아 드립니다. 스마트폰 앱 연동, 저전력, 센서 제어까지 회로와 함께 검토합니다. 의뢰 전에 준비할 자료도 안내합니다." />
+<meta property="og:title" content="BLE 모니터링 기기·펌웨어 외주 개발 (nRF52·ESP32) | 컨트롤비트" />
+<meta property="og:description" content="BLE 모니터링 기기와 펌웨어 외주 개발을 맡아 드립니다. 센서, 게이트웨이, 스마트폰 연동, 회로와 저전력 설계까지 nRF52, ESP32, Silicon Labs, STM32로 개발합니다." />
 <meta property="og:image" content="https://www.control-bit.com/assets/og-cover.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <!-- /seo -->
-<script src="../assets/analytics.js?v=1"></script>
 </head>
 <body>
 
@@ -63,6 +63,10 @@
 <h2>다루는 칩과 기술</h2>
 <div class="s-scroll"><table class="s-table"><tr><th scope="row">BLE</th><td>Nordic nRF52, Silicon Labs, ESP32</td></tr><tr><th scope="row">Wi-Fi</th><td>ESP32</td></tr><tr><th scope="row">MCU</th><td>STM32, AVR, PIC, Megawin</td></tr><tr><th scope="row">센서·주변장치</th><td>IMU, 온습도, 근접센서, LED, 도어락 구동부, UART·I2C·SPI 장치</td></tr><tr><th scope="row">언어</th><td>C, C++</td></tr></table></div>
 <p>목록에 없는 칩도 데이터시트와 개발 도구를 확인한 뒤 가능 여부를 알려드립니다.</p>
+<h2>BLE 모니터링 기기는 이렇게 구성합니다</h2>
+<p>온도, 습도, 움직임, 버튼 상태를 멀리서 확인하는 기기는 보통 세 부분으로 나뉩니다. 필요한 부분만 맡기셔도 됩니다.</p>
+<div class="s-scroll"><table class="s-table"><tr><th scope="col">부분</th><th scope="col">하는 일</th><th scope="col">먼저 정할 것</th></tr><tr><th scope="row">센서 기기</th><td>값을 재서 BLE로 보냄</td><td>측정 주기, 배터리 시간, 크기</td></tr><tr><th scope="row">받는 쪽</th><td>스마트폰 앱이나 게이트웨이가 신호를 받음</td><td>사람이 옆에 있는지, 24시간 받아야 하는지</td></tr><tr><th scope="row">서버·화면</th><td>기록하고 이상이 있으면 알림</td><td>기존 서버 사용 여부, 알림 기준</td></tr></table></div>
+<p>온습도를 BLE로 보내는 기저귀 알람, BLE 신호를 받아 TCP/IP로 넘기는 게이트웨이를 개발한 경험이 있습니다. BLE가 처음이라면 <a class="s-link" href="../guides/ble.html">BLE 뜻과 동작 방식</a>을 먼저 보셔도 좋습니다.</p>
 <h2>이런 일을 맡습니다</h2>
 <ul class="s-list"><li><b>새 제품 펌웨어:</b> 부품 선정과 회로 설계부터 함께 진행합니다.</li><li><b>펌웨어만 개발:</b> 이미 만든 보드가 있으면 회로도와 부품 목록을 받아 진행합니다.</li><li><b>기존 제품 개선:</b> 연결 끊김, 배터리 소모, 기능 추가처럼 고칠 점이 분명한 작업입니다.</li><li><b>스마트폰 연동:</b> 앱 개발자가 바로 쓸 수 있게 BLE 서비스 구조와 데이터 형식을 문서로 정리합니다.</li></ul>
 <h2>칩을 고를 때 보는 것</h2>
@@ -94,6 +98,7 @@
       Tel: +82-32-343-4658 · 010-9117-4658 · Email: <a href="mailto:info@control-bit.com" style="color: var(--blue);">info@control-bit.com</a>
     </div>
     <div class="foot-svc" data-svc><a href="../services/ble-firmware.html">BLE·MCU 펌웨어 개발</a><a href="../services/indoor-positioning.html">실내 위치추적 개발</a><a href="../services/wearable.html">웨어러블·모션센서 개발</a><a href="../services/wireless-charging.html">소형 무선충전 개발</a><a href="../services/cost.html">개발 비용 안내</a></div>
+    <div class="foot-svc" data-guide><a href="../guides/ble.html">BLE 뜻과 동작 방식</a><a href="../guides/beacon.html">비콘이란?</a><a href="../guides/ble-aoa-aod.html">BLE AoA·AoD 실내 측위</a><a href="../guides/wireless-charging.html">무선충전 원리와 방식</a></div>
     <div class="copyright">© 2018 ControlBIT. All rights reserved.</div>
   </div>
 </footer>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BLE AoA·AoD란? 블루투스 방향 탐지로 실내 위치 찾는 법 | 컨트롤비트</title>
+<meta name="description" content="블루투스 5.1 방향 탐지(BLE AoA·AoD)의 원리와 차이, 로케이터와 태그 구성, 정확도를 좌우하는 조건, RTLS 적용 사례를 실제 장비를 만드는 회사가 설명합니다." />
+<link rel="icon" href="../assets/e7633d_7cc44a5e064d4cef8a2fc5eae155e311.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="stylesheet" href="../assets/inquiry.css?v=14" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "BLE AoA·AoD 실내 측위", "description": "블루투스 5.1 방향 탐지(BLE AoA·AoD)의 원리와 차이, 로케이터와 태그 구성, 정확도를 좌우하는 조건, RTLS 적용 사례를 실제 장비를 만드는 회사가 설명합니다.", "url": "https://www.control-bit.com/guides/ble-aoa-aod.html", "inLanguage": "ko", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "image": "https://www.control-bit.com/assets/card-antenna.webp", "author": {"@type": "Organization", "name": "CONTROLBIT", "url": "https://www.control-bit.com/"}, "publisher": {"@type": "Organization", "name": "CONTROLBIT", "url": "https://www.control-bit.com/"}}</script>
+<script src="../assets/analytics.js?v=2"></script>
+<!-- seo -->
+<link rel="canonical" href="https://www.control-bit.com/guides/ble-aoa-aod.html" />
+<link rel="alternate" hreflang="ko" href="https://www.control-bit.com/guides/ble-aoa-aod.html" />
+<link rel="alternate" hreflang="en" href="https://www.control-bit.com/en/bluetooth-direction-finding.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.control-bit.com/guides/ble-aoa-aod.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CONTROLBIT" />
+<meta property="og:url" content="https://www.control-bit.com/guides/ble-aoa-aod.html" />
+<meta property="og:title" content="BLE AoA·AoD란? 블루투스 방향 탐지로 실내 위치 찾는 법 | 컨트롤비트" />
+<meta property="og:description" content="블루투스 5.1 방향 탐지(BLE AoA·AoD)의 원리와 차이, 로케이터와 태그 구성, 정확도를 좌우하는 조건, RTLS 적용 사례를 실제 장비를 만드는 회사가 설명합니다." />
+<meta property="og:image" content="https://www.control-bit.com/assets/og-cover.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- /seo -->
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="../index.html">
+      CONTROLBIT
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html#services">개발 서비스</a>
+      <a href="../index.html#solutions">솔루션</a>
+      <a href="../index.html#products">제품</a>
+      <a href="../portfolio.html">포트폴리오</a>
+      <a href="../about.html">회사소개</a>
+      <a href="../board.html">문의 게시판</a>
+      <a href="https://blog.naver.com/controlbit_xtiger" target="_blank" rel="noopener">블로그</a>
+      <a class="nav-live" href="https://wshan1977.github.io/locationx/live.html" target="_blank" rel="noopener"><span class="live-dot"></span>실시간 AOD/AOA 데모</a>
+      <a class="nav-cta" href="../contact.html">개발 문의</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴">☰</button>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container s-hero">
+    <div>
+      <div class="breadcrumb"><a href="../index.html">홈</a> › BLE AoA·AoD 실내 측위</div>
+      <h1>BLE AoA·AoD 실내 측위</h1>
+      <p class="sub">BLE AoA는 태그의 신호가 어느 방향에서 왔는지 안테나 여러 개로 재는 기술입니다. 신호 세기만 보는 비콘보다 자세한 위치를 계산할 수 있어 창고와 병원의 실시간 위치 시스템(RTLS)에 씁니다.</p>
+    </div>
+    <figure><img src="../assets/card-antenna.webp" width="640" height="636" alt="LocationX 16개 배열 안테나 기판" /><figcaption>컨트롤비트가 만든 LocationX-M16-1. 4×4 배열 안테나입니다.</figcaption></figure>
+  </div>
+</div>
+
+<main class="container s-main">
+<article>
+<h2>AoA와 AoD의 차이</h2>
+<div class="s-scroll"><table class="s-table"><tr><th scope="col"></th><th scope="col">AoA</th><th scope="col">AoD</th></tr><tr><th scope="row">뜻</th><td>도착각(Angle of Arrival)</td><td>출발각(Angle of Departure)</td></tr><tr><th scope="row">안테나 여러 개</th><td>받는 쪽(천장의 로케이터)</td><td>보내는 쪽(천장의 장비)</td></tr><tr><th scope="row">위치 계산</th><td>서버</td><td>움직이는 기기 자신</td></tr><tr><th scope="row">어울리는 곳</th><td>관리자가 자산과 사람을 볼 때</td><td>사용자가 자기 위치를 볼 때</td></tr></table></div>
+<h2>방향은 어떻게 재나요?</h2>
+<ol class="s-list"><li>태그가 신호 끝에 일정한 톤(CTE)을 붙여 보냅니다.</li><li>로케이터가 안테나를 빠르게 바꿔 가며 톤을 받습니다.</li><li>안테나마다 신호가 닿는 거리가 조금씩 달라 위상 차이가 생깁니다.</li><li>이 차이로 각도를 계산합니다.</li><li>로케이터의 높이와 자세, 여러 대의 각도를 합쳐 위치를 구합니다.</li></ol>
+<h2>필요한 장비</h2>
+<div class="s-scroll"><table class="s-table"><tr><th scope="row">태그</th><td>CTE를 보낼 수 있는 BLE 5.1 이상 칩. 일반 비콘은 대부분 그대로 쓸 수 없습니다.</td></tr><tr><th scope="row">로케이터</th><td>배열 안테나와 I/Q 데이터를 읽는 칩. 예: <a href="../products/locationx.html">LocationX</a></td></tr><tr><th scope="row">계산 프로그램</th><td>각도를 구하고 흔들림을 줄여 좌표로 바꾸는 서버나 PC</td></tr><tr><th scope="row">설치 정보</th><td>로케이터의 정확한 위치, 높이, 바라보는 방향</td></tr></table></div>
+<h2>정확도를 좌우하는 것</h2>
+<ul class="s-list"><li><b>천장 높이와 간격:</b> 같은 각도 오차라도 멀수록 위치 오차가 커집니다.</li><li><b>반사:</b> 금속 선반과 벽에서 튕긴 신호가 섞이면 각도가 틀어집니다.</li><li><b>태그 방향과 사람 몸:</b> 태그가 가려지면 신호가 약해집니다.</li><li><b>설치 각도:</b> 로케이터가 조금만 기울어도 먼 곳의 위치가 크게 틀립니다.</li></ul>
+<p>그래서 제품 설명의 정확도만 보고 정하지 말고, 실제 현장 한 구역에서 재 보는 것을 권합니다.</p>
+<h2>적용 분야</h2>
+<ul class="s-list"><li><b>창고·물류:</b> 팔레트, 공구, 운반 장비 찾기</li><li><b>병원:</b> 이동식 의료기기와 물품 관리</li><li><b>공장:</b> 작업 구역별 동선과 체류 시간 확인</li></ul>
+<p><a class="s-link" href="https://wshan1977.github.io/locationx/live.html" target="_blank" rel="noopener">실제 LocationX 장비의 실시간 화면 보기 ↗</a></p>
+<h2>자주 묻는 질문</h2>
+<div class="s-faq"><details><summary>로케이터 한 대로도 위치를 알 수 있나요?</summary><p>태그 높이를 안다고 가정하면 한 대의 각도만으로도 바닥 위의 위치를 추정할 수 있습니다. 넓은 곳이나 가림이 있는 곳은 여러 대를 쓰는 편이 안정적입니다.</p></details><details><summary>스마트폰을 태그로 쓸 수 있나요?</summary><p>일반 스마트폰은 앱에서 CTE 송신을 쓰기 어렵습니다. 보통 전용 태그를 사용합니다.</p></details><details><summary>UWB와 무엇이 다른가요?</summary><p>AoA는 방향을, UWB는 주로 거리를 잽니다. 태그 배터리와 현장 구조에 따라 맞는 쪽이 다릅니다. <a class="s-link" href="../services/indoor-positioning.html">두 방식 비교표</a>를 참고하세요.</p></details></div>
+<p><a class="s-link" href="../services/indoor-positioning.html">실내 위치추적 개발 안내 →</a></p>
+</article>
+<aside>
+  <div class="s-side"><h2>제품에 적용하고 싶으신가요?</h2><p>무엇을 만들고 싶은지 한두 줄만 적어 주세요. 가능한 구성과 개발 범위를 이메일로 알려드립니다.</p>
+    <a class="btn btn-primary" href="../contact.html?c=loc">만들고 싶은 것 적기</a>
+  </div>
+  <nav class="s-other" aria-label="함께 읽기"><h2>함께 읽기</h2><ul><li><a href="ble.html">BLE 뜻과 동작 방식</a></li><li><a href="beacon.html">비콘이란?</a></li><li><a href="wireless-charging.html">무선충전 원리와 방식</a></li></ul></nav>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-info">
+      <b>컨트롤비트 (CONTROLBIT)</b><br />
+      경기도 부천시 양지로 229, 924호 (옥길동, 골든IT타워) · 사업자등록번호: 741-29-00500<br />
+      Tel: +82-32-343-4658 · 010-9117-4658 · Email: <a href="mailto:info@control-bit.com" style="color: var(--blue);">info@control-bit.com</a>
+    </div>
+    <div class="foot-svc" data-svc><a href="../services/ble-firmware.html">BLE·MCU 펌웨어 개발</a><a href="../services/indoor-positioning.html">실내 위치추적 개발</a><a href="../services/wearable.html">웨어러블·모션센서 개발</a><a href="../services/wireless-charging.html">소형 무선충전 개발</a><a href="../services/cost.html">개발 비용 안내</a></div>
+    <div class="foot-svc" data-guide><a href="../guides/ble.html">BLE 뜻과 동작 방식</a><a href="../guides/beacon.html">비콘이란?</a><a href="../guides/ble-aoa-aod.html">BLE AoA·AoD 실내 측위</a><a href="../guides/wireless-charging.html">무선충전 원리와 방식</a></div>
+    <div class="copyright">© 2018 ControlBIT. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

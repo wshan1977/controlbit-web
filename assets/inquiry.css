@@ -215,3 +215,20 @@ body .p-card .fit img { object-fit: contain; padding: 10px; }
   .s-main aside { position: static; margin-top: 0; }
 }
 @media (max-width: 560px) { .pick-cost { display: block; margin: 8px 0 0; } .s-main article h2 { font-size: 23px; margin-top: 44px; } }
+
+/* 세 단계 문의 양식 */
+.step-bar { margin: 0 0 28px; scroll-margin-top: 100px; outline: none; }
+.step-bar p { font-size: 15.5px; font-weight: 700; color: var(--navy); margin: 0 0 10px; }
+.step-bar i { display: block; height: 4px; background: #dfe6ee; }
+.step-bar i b { display: block; height: 100%; background: var(--blue); transition: width .25s ease-out; }
+.step-in[hidden], .step-proof[hidden] { display: none; }
+.step-nav { display: flex; justify-content: space-between; gap: 12px; }
+.step-nav .btn-primary { margin-left: auto; min-width: 140px; justify-content: center; }
+.step-proof { margin: 14px 0 0; font-size: 15px; color: var(--navy); font-weight: 600; }
+.step-note { font-size: 15.5px; line-height: 1.7; color: var(--text); margin: 0 0 28px; padding-bottom: 22px; border-bottom: 1px solid #cbd5e1; }
+.step-back { background: none; border: 0; padding: 12px 0 0; font: inherit; font-size: 15px; color: var(--blue); cursor: pointer; }
+.foot-links { flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { .step-bar i b { transition: none; } }
+.inq .btn { border: 0; }
+.inq .btn-ghost { box-shadow: inset 0 0 0 1px #94a3b8; }
+.s-side .s-list + .btn, .s-side p + .btn { margin-top: 16px; }

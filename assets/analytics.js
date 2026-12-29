@@ -21,6 +21,9 @@
     gtag('event', 'inquiry_submit', { inquiry_category: pick('category'), inquiry_budget: pick('budget') });
   });
 
+  // 양식의 몇 단계까지 갔는지
+  document.addEventListener('inquiry:step', function (e) { gtag('event', 'inquiry_step', { step: e.detail }); });
+
   // 문의로 이어지는 클릭
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');

@@ -20,6 +20,9 @@ products/
   locationx.html        LocationX Locator
   cb-uwb-anchor.html    CB-UWB Anchor
   moreco3.html          Moreco3 Serial (AHRS)
+guides/                  기술 안내 글 (BLE, 비콘, AoA, 무선충전)
+post/, product-page/     예전 Wix 주소를 새 페이지로 넘기는 파일 (지우지 말 것)
+llms.txt                 AI 검색용 회사 요약
 services/                서비스 안내 페이지 5개 (검색 유입용)
 assets/
   style.css             공용 스타일시트

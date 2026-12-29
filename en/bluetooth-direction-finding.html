@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bluetooth 5.1 Direction Finding: AoA vs AoD and Antenna Array | CONTROLBIT</title>
+<meta name="description" content="How Bluetooth 5.1 direction finding works: AoA vs AoD, CTE, antenna arrays, what limits accuracy, and the hardware you need. Written by the maker of the LocationX 16-element AoA antenna array and locator." />
+<link rel="icon" href="../assets/e7633d_7cc44a5e064d4cef8a2fc5eae155e311.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="stylesheet" href="../assets/inquiry.css?v=14" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Bluetooth direction finding (AoA/AoD)", "description": "How Bluetooth 5.1 direction finding works: AoA vs AoD, CTE, antenna arrays, what limits accuracy, and the hardware you need. Written by the maker of the LocationX 16-element AoA antenna array and locator.", "url": "https://www.control-bit.com/en/bluetooth-direction-finding.html", "inLanguage": "en", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "image": "https://www.control-bit.com/assets/card-antenna.webp", "author": {"@type": "Organization", "name": "CONTROLBIT", "url": "https://www.control-bit.com/"}, "publisher": {"@type": "Organization", "name": "CONTROLBIT", "url": "https://www.control-bit.com/"}}</script>
+<script src="../assets/analytics.js?v=2"></script>
+<!-- seo -->
+<link rel="canonical" href="https://www.control-bit.com/en/bluetooth-direction-finding.html" />
+<link rel="alternate" hreflang="ko" href="https://www.control-bit.com/guides/ble-aoa-aod.html" />
+<link rel="alternate" hreflang="en" href="https://www.control-bit.com/en/bluetooth-direction-finding.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.control-bit.com/guides/ble-aoa-aod.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CONTROLBIT" />
+<meta property="og:url" content="https://www.control-bit.com/en/bluetooth-direction-finding.html" />
+<meta property="og:title" content="Bluetooth 5.1 Direction Finding: AoA vs AoD and Antenna Array | CONTROLBIT" />
+<meta property="og:description" content="How Bluetooth 5.1 direction finding works: AoA vs AoD, CTE, antenna arrays, what limits accuracy, and the hardware you need. Written by the maker of the LocationX 16-element AoA antenna array and locator." />
+<meta property="og:image" content="https://www.control-bit.com/assets/og-cover.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- /seo -->
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      CONTROLBIT
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#solutions">Solutions</a>
+      <a href="index.html#products">Products</a>
+      <a href="index.html#portfolio">Portfolio</a>
+      <a href="board.html">Request a Quote</a>
+      <a href="https://blog.naver.com/controlbit_xtiger" target="_blank" rel="noopener">Blog</a>
+      <a class="nav-live" href="https://wshan1977.github.io/locationx/live.html" target="_blank" rel="noopener"><span class="live-dot"></span>Live AOD/AOA Demo</a>
+      <a class="lang" href="../board.html">KO</a>
+      <a class="nav-cta" href="board.html">Contact Us</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container s-hero">
+    <div>
+      <div class="breadcrumb"><a href="index.html">Home</a> › Bluetooth direction finding (AoA/AoD)</div>
+      <h1>Bluetooth direction finding (AoA/AoD)</h1>
+      <p class="sub">Bluetooth direction finding measures the angle of a radio signal with an antenna array. With locators at known positions, those angles become an indoor location. We design and sell the hardware for it.</p>
+    </div>
+    <figure><img src="../assets/card-antenna.webp" width="640" height="636" alt="LocationX-M16-1 AoA/AoD 16-element antenna array" /><figcaption>LocationX-M16-1, our 4×4 patch antenna array.</figcaption></figure>
+  </div>
+</div>
+
+<main class="container s-main">
+<article>
+<h2>AoA vs AoD</h2>
+<div class="s-scroll"><table class="s-table"><tr><th scope="col"></th><th scope="col">Angle of Arrival</th><th scope="col">Angle of Departure</th></tr><tr><th scope="row">Antenna array</th><td>In the receiver (fixed locator)</td><td>In the transmitter (fixed beacon)</td></tr><tr><th scope="row">Position is computed by</th><td>A server or host computer</td><td>The moving device itself</td></tr><tr><th scope="row">Typical use</th><td>Asset tracking, RTLS</td><td>Wayfinding, robot navigation</td></tr></table></div>
+<h2>How the angle is measured</h2>
+<ol class="s-list"><li>The tag appends a Constant Tone Extension (CTE) to its Bluetooth packet.</li><li>The locator switches between antennas while sampling the tone as I/Q data.</li><li>The signal reaches each antenna with a slightly different phase.</li><li>An algorithm turns the phase differences into azimuth and elevation.</li><li>Angles, locator height and orientation are combined into a position.</li></ol>
+<h2>LocationX-M16-1 antenna array module</h2>
+<div class="s-scroll"><table class="s-table"><tr><th scope="row">SoC</th><td>Silicon Labs 2.4 GHz Wireless Gecko, Arm Cortex-M33</td></tr><tr><th scope="row">Frequency</th><td>2400–2483 MHz</td></tr><tr><th scope="row">Antenna</th><td>4×4 (16) dual linear polarized patches</td></tr><tr><th scope="row">RF switches</th><td>5</td></tr><tr><th scope="row">PCB size</th><td>173 × 173 mm</td></tr><tr><th scope="row">Supply</th><td>3.3 V</td></tr><tr><th scope="row">Interface</th><td>UART, 3.3 V TTL</td></tr></table></div>
+<p><a class="s-link" href="https://www.tindie.com/products/4cd1fdd9/locationx-m16-1compatible-with-bg22-rb4191a/" target="_blank" rel="noopener">Buy LocationX-M16-1 on Tindie ↗</a></p>
+<h2>LocationX locator</h2>
+<div class="s-scroll"><table class="s-table"><tr><th scope="row">Model</th><td>CB-AOAAOD-L-2401</td></tr><tr><th scope="row">Size and weight</th><td>180.5 × 180.5 × 60 mm, 550 g</td></tr><tr><th scope="row">Supply</th><td>DC 5 V, 1 A</td></tr><tr><th scope="row">Signal output</th><td>UART, 921600 baud</td></tr></table></div>
+<p><a class="s-link" href="https://wshan1977.github.io/locationx/live.html" target="_blank" rel="noopener">Watch a real LocationX installation live ↗</a></p>
+<h2>What limits accuracy</h2>
+<ul class="s-list"><li><b>Distance and height:</b> the same angular error becomes a larger position error farther away.</li><li><b>Multipath:</b> reflections from metal racks and walls distort the phase.</li><li><b>Mounting:</b> a small tilt of the locator shifts distant positions.</li><li><b>Tag placement:</b> a body or metal surface next to the tag blocks the signal.</li></ul>
+<p>Test one zone of the real site before you plan a full installation.</p>
+<h2>Questions</h2>
+<div class="s-faq"><details><summary>Can I use an ordinary BLE beacon as a tag?</summary><p>Usually not. The tag must transmit a CTE, so it needs a chip and firmware that support Bluetooth 5.1 direction finding.</p></details><details><summary>Is one locator enough?</summary><p>If the tag height is known, one locator can estimate a position on the floor. Several locators work better in larger or obstructed areas.</p></details><details><summary>Can you build a custom tag or locator?</summary><p>Yes. We design hardware and firmware together. Tell us the site, the number of tags and the accuracy you need.</p></details></div>
+
+</article>
+<aside>
+  <div class="s-side"><h2>Building something like this?</h2><p>One or two sentences are enough. Tell us the use case, and we will reply by email with what is feasible.</p>
+    <a class="btn btn-primary" href="board.html?c=loc">Describe my project</a>
+  </div>
+  <nav class="s-other" aria-label="Read next"><h2>Read next</h2><ul><li><a href="ahrs-sensor.html">Moreco3 9-axis AHRS sensor</a></li><li><a href="index.html">What CONTROLBIT does</a></li></ul></nav>
+</aside>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-info">
+      <b>CONTROLBIT</b><br />
+      #924, 229 Yangji-ro, Bucheon-si, Gyeonggi-do, South Korea (Golden IT Tower) · Business Reg. No.: 741-29-00500<br />
+      Tel: +82-32-343-4658 · +82-10-9117-4658 · Email: <a href="mailto:info@control-bit.com" style="color: var(--blue);">info@control-bit.com</a>
+    </div>
+    <div class="copyright">© 2018 ControlBIT. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>
