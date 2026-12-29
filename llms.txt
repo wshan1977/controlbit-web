@@ -26,7 +26,7 @@
 ## 회사
 - [회사소개](https://www.control-bit.com/about.html)
 - [개발 실적](https://www.control-bit.com/portfolio.html)
-- [개발 질문과 답변 150개](https://www.control-bit.com/board.html)
+- [개발 질문과 답변 150여 개](https://www.control-bit.com/board.html)
 
 ## English
 - [CONTROLBIT home](https://www.control-bit.com/en/)

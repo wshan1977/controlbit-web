@@ -33,6 +33,7 @@
     var h = a.getAttribute('href'), c = h.match(/[?&]c=(\w+)/);
     if (/tindie\.com/.test(h)) gtag('event', 'tindie_click', { link_page: location.pathname });
     else if (/^mailto:/.test(h)) gtag('event', 'email_click', { link_page: location.pathname });
+    else if (/cost\.html#estimate$/.test(h) && !a.closest('.est-pop')) gtag('event', 'estimate_button_click', { link_page: location.pathname });
     else if (c) gtag('event', 'inquiry_open', { inquiry_category: c[1], link_page: location.pathname });
   });
 })();

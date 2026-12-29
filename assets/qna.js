@@ -5,6 +5,27 @@
   var cat = document.getElementById('qCat'), find = document.getElementById('qFind');
   var count = document.getElementById('qCount'), nav = document.getElementById('qPages');
 
+  // 최근 추가한 질문: 추가한 날짜(data-d)가 있는 글을 최신순으로 5개. 새 질문을 넣을 때 실제로 올린 날짜를 적을 것
+  var box = document.getElementById('qNew');
+  var fresh = rows.filter(function (r) { return r.dataset.d; }).sort(function (a, b) {
+    return b.dataset.d.localeCompare(a.dataset.d) || b.querySelector('.qn').textContent - a.querySelector('.qn').textContent;
+  }).slice(0, 5);
+  function fill(box, list, dated) {
+    if (!box || !list.length) return;
+    list.forEach(function (r) {
+      var c = r.cloneNode(true);
+      c.querySelector('.qn').remove();
+      if (dated) {
+        var d = document.createElement('span');
+        d.className = 'qd'; d.textContent = r.dataset.d.replace(/-/g, '.');
+        c.querySelector('summary').appendChild(d);
+      }
+      box.querySelector('.qlist').appendChild(c);
+    });
+    box.hidden = false;
+  }
+  fill(box, fresh, true);
+
   function render() {
     var word = find.value.trim().toLowerCase();
     var hit = rows.filter(function (r) {
