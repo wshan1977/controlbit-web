@@ -20,6 +20,7 @@ products/
   locationx.html        LocationX Locator
   cb-uwb-anchor.html    CB-UWB Anchor
   moreco3.html          Moreco3 Serial (AHRS)
+services/                서비스 안내 페이지 5개 (검색 유입용)
 assets/
   style.css             공용 스타일시트
   main.js               공용 스크립트

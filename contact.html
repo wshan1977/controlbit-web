@@ -3,11 +3,27 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>개발 문의 | 컨트롤비트</title>
+<title>임베디드 제품·펌웨어 개발 견적 문의 | 컨트롤비트</title>
 <meta name="description" content="컨트롤비트 개발 문의: info@control-bit.com, +82-32-343-4658. 개발 사양을 보내주시면 기술 검토 후 회신해 드립니다." />
 <link rel="icon" href="assets/e7633d_7cc44a5e064d4cef8a2fc5eae155e311.png" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="assets/style.css" />
+<link rel="stylesheet" href="assets/inquiry.css?v=13" />
+<!-- seo -->
+<link rel="canonical" href="https://www.control-bit.com/contact.html" />
+<link rel="alternate" hreflang="ko" href="https://www.control-bit.com/contact.html" />
+<link rel="alternate" hreflang="en" href="https://www.control-bit.com/en/board.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.control-bit.com/contact.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CONTROLBIT" />
+<meta property="og:url" content="https://www.control-bit.com/contact.html" />
+<meta property="og:title" content="임베디드 제품·펌웨어 개발 견적 문의 | 컨트롤비트" />
+<meta property="og:description" content="컨트롤비트 개발 문의: info@control-bit.com, +82-32-343-4658. 개발 사양을 보내주시면 기술 검토 후 회신해 드립니다." />
+<meta property="og:image" content="https://www.control-bit.com/assets/og-cover.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- /seo -->
 </head>
 <body>
 
@@ -35,16 +51,88 @@
   <div class="container">
     <div class="breadcrumb"><a href="index.html">홈</a> › 개발 문의</div>
     <h1>개발 문의</h1>
-    <p class="sub">개발 사양에 대해 기술해 문의를 남겨 주시거나 메일로 보내주시면 기술 검토 후 회신해 드리도록 하겠습니다.</p>
+    <p class="sub">만들고 싶은 제품과 예산 범위를 알려주시면, 기술 검토 후 가능한 구성과 개발 범위를 이메일로 회신해 드립니다.</p>
   </div>
 </div>
 
-<section>
+<section id="write">
+  <div class="container">
+    <div class="sent-msg" id="sentMsg" role="status" hidden>문의가 접수되었습니다. 기술 검토 후 남겨주신 이메일로 회신드리겠습니다.</div>
+      <form class="inq" id="inquiryForm" data-subject="[견적문의]" action="https://formsubmit.co/info@control-bit.com" method="POST">
+        <input type="hidden" name="_subject" value="[견적문의]" />
+        <input type="hidden" name="_next" value="https://www.control-bit.com/contact.html?sent=1" />
+        <input type="hidden" name="_captcha" value="true" />
+        <input type="hidden" name="_template" value="table" />
+        <fieldset>
+          <legend>어떤 분야의 개발인가요? <span class="req">*</span></legend>
+          <div class="chips">
+            <label><input type="radio" name="개발 분야" data-g="category" data-k="loc" value="실내 위치추적 (BLE·UWB)" required /><span>실내 위치추적 (BLE·UWB)</span></label>
+            <label><input type="radio" name="개발 분야" data-g="category" data-k="wear" value="웨어러블" required /><span>웨어러블</span></label>
+            <label><input type="radio" name="개발 분야" data-g="category" data-k="imu" value="모션·센서 (IMU)" required /><span>모션·센서 (IMU)</span></label>
+            <label><input type="radio" name="개발 분야" data-g="category" data-k="app" value="BLE·앱 연동 기기" required /><span>BLE·앱 연동 기기</span></label>
+            <label><input type="radio" name="개발 분야" data-g="category" data-k="power" value="무선충전" required /><span>무선충전</span></label>
+            <label><input type="radio" name="개발 분야" data-g="category" data-k="buy" value="제품 구매" required /><span>제품 구매</span></label>
+            <label><input type="radio" name="개발 분야" data-g="category" data-k="etc" value="기타 · 잘 모르겠음" required /><span>기타 · 잘 모르겠음</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label class="lb" for="f-app">무엇을 만들고 싶으신가요? <span class="req">*</span></label>
+          <p class="hint">한두 줄이면 충분합니다. 기술 용어를 몰라도 괜찮습니다.</p>
+          <textarea id="f-app" name="만들려는 제품" required placeholder="예) 요양원에서 어르신 위치를 확인하는 손목밴드. 지금은 직원이 직접 돌아다니며 확인하고 있어요."></textarea>
+        </div>
+        <fieldset>
+          <legend>지금 어느 단계인가요? <span class="opt">(선택)</span></legend>
+          <div class="chips">
+            <label><input type="radio" name="현재 단계" data-g="stage" value="아이디어" /><span>아이디어</span></label>
+            <label><input type="radio" name="현재 단계" data-g="stage" value="사양서 있음" /><span>사양서 있음</span></label>
+            <label><input type="radio" name="현재 단계" data-g="stage" value="시제품 있음" /><span>시제품 있음</span></label>
+            <label><input type="radio" name="현재 단계" data-g="stage" value="양산 중인 제품 개선" /><span>양산 중인 제품 개선</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>생각하시는 예산은 어느 정도인가요? <span class="req">*</span></legend>
+          <p class="hint">예산에 맞는 구성과 개발 범위를 제안드리기 위해 여쭙습니다. 정해지지 않았다면 ‘미정’을 골라 주세요.</p>
+          <div class="chips">
+            <label><input type="radio" name="예산" data-g="budget" value="100만~300만 원" required /><span>100만~300만 원</span></label>
+            <label><input type="radio" name="예산" data-g="budget" value="300만~500만 원" required /><span>300만~500만 원</span></label>
+            <label><input type="radio" name="예산" data-g="budget" value="500만~1천만 원" required /><span>500만~1천만 원</span></label>
+            <label><input type="radio" name="예산" data-g="budget" value="1천만~2천만 원" required /><span>1천만~2천만 원</span></label>
+            <label><input type="radio" name="예산" data-g="budget" value="2천만~3천만 원" required /><span>2천만~3천만 원</span></label>
+            <label><input type="radio" name="예산" data-g="budget" value="3천만~5천만 원" required /><span>3천만~5천만 원</span></label>
+            <label><input type="radio" name="예산" data-g="budget" value="5천만~1억 원" required /><span>5천만~1억 원</span></label>
+            <label><input type="radio" name="예산" data-g="budget" value="1억 원 이상" required /><span>1억 원 이상</span></label>
+            <label><input type="radio" name="예산" data-g="budget" value="미정 · 상담 필요" required /><span>미정 · 상담 필요</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>언제쯤 시작하고 싶으신가요? <span class="opt">(선택)</span></legend>
+          <div class="chips">
+            <label><input type="radio" name="희망 시점" data-g="when" value="1개월 이내" /><span>1개월 이내</span></label>
+            <label><input type="radio" name="희망 시점" data-g="when" value="3개월 이내" /><span>3개월 이내</span></label>
+            <label><input type="radio" name="희망 시점" data-g="when" value="6개월 이내" /><span>6개월 이내</span></label>
+            <label><input type="radio" name="희망 시점" data-g="when" value="시기 미정" /><span>시기 미정</span></label>
+          </div>
+        </fieldset>
+        <div class="two">
+          <div class="field"><label class="lb" for="f-qty">예상 수량 <span class="opt">(선택)</span></label><input id="f-qty" type="text" name="예상 수량" placeholder="예) 시제품 5대, 양산 1,000대" /></div>
+          <div class="field"><label class="lb" for="f-src">어떻게 알고 오셨나요? <span class="opt">(선택)</span></label><select id="f-src" name="알게 된 경로"><option value="">선택해 주세요</option><option>네이버 검색</option><option>구글 검색</option><option>네이버 블로그</option><option>유튜브</option><option>지인 소개</option><option>이메일 안내</option><option>기타</option></select></div>
+          <div class="field"><label class="lb" for="f-email">회신받을 이메일 <span class="req">*</span></label><input id="f-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com" /></div>
+          <div class="field"><label class="lb" for="f-name">성함 / 회사명 <span class="opt">(선택)</span></label><input id="f-name" type="text" name="성함/회사명" placeholder="홍길동 / (주)OO테크" /></div>
+          <div class="field"><label class="lb" for="f-tel">연락처 <span class="opt">(선택)</span></label><input id="f-tel" type="tel" name="연락처" autocomplete="tel" /></div>
+        </div>
+        <label class="agree"><input type="checkbox" name="개인정보 동의" value="동의" required /><span>견적 상담을 위한 개인정보 수집·이용에 동의합니다. (필수: 이메일 / 선택: 성함·회사명, 연락처 · 보유 기간 3년) 동의하지 않으실 수 있으나, 이 경우 양식 접수가 어려워 전화로 문의해 주셔야 합니다. <a href="privacy.html" target="_blank">자세히 보기</a></span></label>
+        <button type="submit" class="btn btn-primary">내 예산으로 가능한지 확인하기</button>
+        <p class="hint" style="margin: 12px 0 0;">전화번호를 남기지 않으시면 이메일로만 회신드립니다.</p>
+      </form>
+  </div>
+</section>
+
+<section style="padding-top: 0;">
   <div class="container">
     <div class="contact-grid">
       <div class="contact-card reveal">
         <h3>📧 이메일</h3>
-        <p>개발 사양·견적 문의는 이메일이 가장 빠릅니다.</p>
+        <p>사양서·도면 등 첨부 자료가 있다면 이메일로 보내주세요.</p>
         <a class="big" href="mailto:info@control-bit.com">info@control-bit.com</a>
       </div>
       <div class="contact-card reveal">
@@ -58,13 +146,6 @@
         <p>경기도 부천시 양지로 229, 924호<br />(옥길동, 골든IT타워)</p>
         <a class="big" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%96%91%EC%A7%80%EB%A1%9C%20229" target="_blank" rel="noopener">네이버 지도에서 보기 →</a>
       </div>
-      <div class="contact-card reveal">
-        <h3>💬 문의 시 알려주시면 좋은 정보</h3>
-        <p>· 개발하려는 제품의 용도와 목표</p>
-        <p>· 필요한 기능 (BLE, UWB, 모션인식, 무선충전 등)</p>
-        <p>· 예상 수량과 일정</p>
-        <p>· 참고 자료(사양서·도면)가 있다면 첨부</p>
-      </div>
     </div>
   </div>
 </section>
@@ -76,11 +157,12 @@
       경기도 부천시 양지로 229, 924호 (옥길동, 골든IT타워) · 사업자등록번호: 741-29-00500<br />
       Tel: +82-32-343-4658 · 010-9117-4658 · Email: <a href="mailto:info@control-bit.com" style="color: var(--blue);">info@control-bit.com</a>
     </div>
+    <div class="foot-svc" data-svc><a href="services/ble-firmware.html">BLE·MCU 펌웨어 개발</a><a href="services/indoor-positioning.html">실내 위치추적 개발</a><a href="services/wearable.html">웨어러블·모션센서 개발</a><a href="services/wireless-charging.html">소형 무선충전 개발</a><a href="services/cost.html">개발 비용 안내</a></div>
     <div class="copyright">© 2018 ControlBIT. All rights reserved.</div>
   </div>
 </footer>
 
 <script src="assets/main.js"></script>
-<script src="assets/live-teaser.js?v=6"></script>
+<script src="assets/inquiry.js?v=2"></script>
 </body>
 </html>
