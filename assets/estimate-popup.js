@@ -28,7 +28,7 @@
     '<button type="button" class="est-pop-x" aria-label="닫기">×</button>' +
     '<div class="est-pop-top"><img src="' + base + 'consultant.webp?v=1" width="165" height="112" alt="" /><strong>만들고 싶은 제품,<br />얼마나 들까요?</strong></div>' +
     '<div class="est-pop-in"><p>세 가지를 고르고 이메일을 적으시면 예상 금액대가 바로 나옵니다.</p>' +
-    '<a class="btn btn-primary" href="' + base + '../services/cost.html#estimate">예상 견적 알아보기</a>' +
+    '<a class="btn btn-primary" href="' + base + '../services/cost.html#estimate">예상 개발 견적 알아보기</a>' +
     '<label><input type="checkbox" />오늘 하루 보지 않기</label></div>';
   box.querySelector('.est-pop-x').onclick = function () {
     if (box.querySelector('input').checked) {
