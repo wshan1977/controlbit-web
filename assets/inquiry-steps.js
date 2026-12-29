@@ -15,7 +15,7 @@
     p: { loc: 'LocationX 로케이터, CB-UWB Anchor (직접 만들어 판매하는 제품)', wear: '모션인식 헬스 밴드, 활동패턴인식 스마트밴드', imu: 'BLE 웨어러블 모션센서, Moreco3 Serial', app: '스마트 도어락, BLE 게이트웨이', power: '방수·방진 무선충전 모션센서' }
   };
   var has = function (el, g) { return el.querySelector('[data-g="' + g + '"]'); };
-  var parts = Array.prototype.filter.call(form.children, function (el) { return el.type !== 'hidden' && el.name !== '_honey'; });
+  var parts = Array.prototype.filter.call(form.children, function (el) { return el.type !== 'hidden' && el.name !== 'botcheck'; });
   var steps = [0, 1, 2].map(function () { var d = document.createElement('div'); d.className = 'step-in'; return d; });
   parts.forEach(function (el) {
     var i = has(el, 'category') || el.querySelector('#f-app') ? 0 : (has(el, 'stage') || has(el, 'budget') || has(el, 'when') ? 1 : 2);

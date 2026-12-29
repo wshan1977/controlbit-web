@@ -3,7 +3,7 @@
   var form = document.getElementById('inquiryForm');
   if (form) form.addEventListener('submit', function (e) {
     var pick = function (g) { var e = form.querySelector('[data-g="' + g + '"]:checked'); return e ? e.value : '-'; };
-    form.elements._subject.value = form.dataset.subject + ' ' + pick('category') + ' / ' + pick('budget');
+    form.elements.subject.value = form.dataset.subject + ' ' + pick('category') + ' / ' + pick('budget');
     if (!window.fetch || !window.FormData) return;   // 아주 오래된 브라우저는 예전 방식으로 전송
     e.preventDefault();
     send();
@@ -22,10 +22,10 @@
     err.hidden = true;
     b.disabled = true; b.textContent = en ? 'Sending…' : '보내는 중…';
     var data = new FormData(form);
-    data.delete('_next'); data.delete('_captcha');
+    data.delete('redirect');
     var stop = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (stop) stop.abort(); }, 25000);
-    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+    fetch(form.action, {
       method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: stop ? stop.signal : undefined
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (String(d.success) !== 'true') throw new Error(d.message || 'failed');
@@ -40,8 +40,8 @@
         : '문의가 전송되었는지 확인하지 못했습니다. 적으신 내용은 그대로 있습니다. 아래 버튼을 누르면 같은 내용이 담긴 메일이 열립니다.<br /><a class="mail-btn">메일로 보내기</a>') +
         '<span>' + (en ? 'Or write to info@control-bit.com, +82-32-343-4658' : '메일이 열리지 않으면 info@control-bit.com 또는 032-343-4658로 연락해 주세요.') + '</span>';
       var lines = [];
-      data.forEach(function (v, k) { if (k.charAt(0) !== '_' && v) lines.push(k + ': ' + v); });
-      err.querySelector('.mail-btn').href = 'mailto:info@control-bit.com?subject=' + encodeURIComponent(form.elements._subject.value) +
+      data.forEach(function (v, k) { if (v && !/^(access_key|subject|from_name|botcheck)$/.test(k)) lines.push(k + ': ' + v); });
+      err.querySelector('.mail-btn').href = 'mailto:info@control-bit.com?subject=' + encodeURIComponent(form.elements.subject.value) +
         '&body=' + encodeURIComponent(lines.join('\r\n').slice(0, 1200));
       err.hidden = false;
     }).then(function () { clearTimeout(timer); busy = false; b.disabled = false; b.textContent = label; });

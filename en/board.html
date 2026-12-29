@@ -59,12 +59,12 @@
 <section id="write">
   <div class="container">
     <div class="sent-msg" id="sentMsg" role="status" hidden>Your inquiry has been received. We will reply by email after a technical review.</div>
-      <form class="inq" id="inquiryForm" data-subject="[Quote Request - EN]" action="https://formsubmit.co/info@control-bit.com" method="POST">
-        <input type="hidden" name="_subject" value="[Quote Request - EN]" />
-        <input type="hidden" name="_next" value="https://www.control-bit.com/en/board.html?sent=1" />
-        <input type="hidden" name="_captcha" value="true" />
-        <input type="hidden" name="_template" value="table" />
-        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <form class="inq" id="inquiryForm" data-subject="[Quote Request - EN]" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="439b7303-9d7b-403a-9386-75a9016dff6d" />
+        <input type="hidden" name="from_name" value="control-bit.com" />
+        <input type="hidden" name="subject" value="[Quote Request - EN]" />
+        <input type="hidden" name="redirect" value="https://www.control-bit.com/en/board.html?sent=1" />
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <fieldset>
           <legend>What kind of development is it? <span class="req">*</span></legend>
           <div class="chips">
@@ -141,7 +141,7 @@
 </footer>
 
 <script src="../assets/main.js"></script>
-<script src="../assets/inquiry-steps.js?v=3"></script>
-<script src="../assets/inquiry.js?v=5"></script>
+<script src="../assets/inquiry-steps.js?v=4"></script>
+<script src="../assets/inquiry.js?v=7"></script>
 </body>
 </html>
