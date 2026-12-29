@@ -23,10 +23,13 @@
     b.disabled = true; b.textContent = en ? 'Sending…' : '보내는 중…';
     var data = new FormData(form);
     data.delete('redirect');
+    // 한글 항목 이름이 깨지지 않게 JSON으로 보냄. 비어 있는 항목은 뺌
+    var json = {};
+    data.forEach(function (v, k) { if (v) json[k] = v; });
     var stop = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (stop) stop.abort(); }, 25000);
     fetch(form.action, {
-      method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: stop ? stop.signal : undefined
+      method: 'POST', body: JSON.stringify(json), headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: stop ? stop.signal : undefined
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (String(d.success) !== 'true') throw new Error(d.message || 'failed');
       var msg = document.getElementById('sentMsg');
