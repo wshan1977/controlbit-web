@@ -38,7 +38,7 @@
       sent = key;
       var d = {
         access_key: '439b7303-9d7b-403a-9386-75a9016dff6d', from_name: 'control-bit.com',
-        subject: '[예상 비용 확인] ' + r.range, '고른 내용': r.what, '보여준 금액': r.range, email: mail,
+        subject: '[예상 비용 확인] ' + r.range, '고른 내용': r.what, '보여준 금액': r.range + ' (부가세 별도)', email: mail,
         '개인정보 동의': '동의', '광고성 이메일 수신': f.ad.checked ? '동의' : '동의 안 함 (광고 메일 발송 금지)'
       };
       if (f.botcheck.checked) d.botcheck = 'true';
@@ -62,11 +62,11 @@
   var inq = document.getElementById('inquiryForm'), got = inq && calc(new URLSearchParams(location.search).get('e'));
   if (got) {
     var i = document.createElement('input');
-    i.type = 'hidden'; i.name = '확인한 예상 비용'; i.value = got.range + ' (' + got.what + ')';
+    i.type = 'hidden'; i.name = '확인한 예상 비용'; i.value = got.range + ', 부가세 별도 (' + got.what + ')';
     inq.appendChild(i);
     var p = document.createElement('p');
     p.className = 'est-note';
-    p.innerHTML = '확인하신 예상 비용 <b>' + got.range + '</b><span>' + got.what + '. 이 내용은 문의에 함께 전달됩니다.</span>';
+    p.innerHTML = '확인하신 예상 비용 <b>' + got.range + '</b> (부가세 별도)<span>' + got.what + '. 이 내용은 문의에 함께 전달됩니다.</span>';
     inq.insertBefore(p, inq.firstChild);
     try { document.getElementById('f-email').value = sessionStorage.getItem('estMail') || ''; } catch (x) {}
     document.addEventListener('inquiry:sent', function () { i.remove(); });

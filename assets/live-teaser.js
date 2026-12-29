@@ -9,6 +9,8 @@
 
   // 주소에 ?live 또는 #live 를 붙이면 '오늘 하루 보지 않기'를 했어도 보여 준다 (확인·시연용)
   var force = /[?&#]live\b/.test(location.search + location.hash);
+  // 휴대폰에서는 문의·예상 비용 버튼을 가려서 띄우지 않음
+  if (!force && window.matchMedia && matchMedia('(max-width: 600px), (max-height: 500px)').matches) return;
   try {
     if (!force && Date.now() < Number(localStorage.getItem(KEY) || 0)) return;
   } catch (e) { /* 저장소를 못 쓰면 매번 보여도 무방 */ }
