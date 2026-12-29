@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/e7633d_7cc44a5e064d4cef8a2fc5eae155e311.png" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="../assets/style.css" />
-<link rel="stylesheet" href="../assets/inquiry.css?v=16" />
+<link rel="stylesheet" href="../assets/inquiry.css?v=17" />
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.control-bit.com/"}, {"@type": "ListItem", "position": 2, "name": "전자제품 개발 비용 안내", "item": "https://www.control-bit.com/services/cost.html"}]}]</script>
 <script src="../assets/analytics.js?v=3"></script>
 <!-- seo -->
@@ -52,7 +52,7 @@
       <div class="breadcrumb"><a href="../index.html">홈</a> › <a href="../index.html#services">개발 서비스</a> › 전자제품 개발 비용 안내</div>
       <h1>전자제품 개발 비용 안내</h1>
       <p class="sub">같은 제품처럼 보여도 견적은 크게 다를 수 있습니다. 무엇이 비용을 올리고 어디서 줄일 수 있는지 먼저 알면 업체를 비교하기 쉬워집니다.</p>
-      <div class="btn-row"><a class="btn btn-primary" href="../contact.html?c=etc">내 예산으로 가능한지 확인하기</a></div>
+      <div class="btn-row"><a class="btn btn-primary" href="#estimate">예상 비용 확인하기</a></div>
     </div>
     <figure><img src="../assets/board3d-top.webp" width="980" height="980" alt="부품이 조립된 CB-UWB Anchor 기판" /><figcaption>기판 한 장에도 전원, 통신, 무선, 커넥터 설계가 함께 들어갑니다.</figcaption></figure>
   </div>
@@ -60,6 +60,37 @@
 
 <main class="container s-main">
 <article>
+<section class="est" id="estimate">
+<h2>예상 비용 확인하기</h2>
+<p>세 가지를 고르고 이메일을 적으시면 금액대가 이 화면에 바로 나옵니다.</p>
+<form id="estForm" hidden>
+<fieldset><legend>무엇을 맡기시나요?</legend><div class="chips">
+<label><input type="radio" name="base" value="p" required /><span>회로부터 시제품까지</span></label>
+<label><input type="radio" name="base" value="f" required /><span>펌웨어만 (회로는 있음)</span></label>
+</div></fieldset>
+<fieldset><legend>스마트폰 앱도 필요한가요?</legend><div class="chips">
+<label><input type="radio" name="app" value="a" required /><span>필요해요</span></label>
+<label><input type="radio" name="app" value="" required /><span>필요 없어요</span></label>
+</div></fieldset>
+<fieldset><legend>케이스도 만들어야 하나요?</legend><div class="chips">
+<label><input type="radio" name="case" value="c" required /><span>필요해요</span></label>
+<label><input type="radio" name="case" value="" required /><span>필요 없어요</span></label>
+</div></fieldset>
+<div class="est-mail"><label for="estEmail">이메일</label><input id="estEmail" type="email" name="email" required autocomplete="email" placeholder="you@example.com" /></div>
+<input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+<label class="est-agree"><input type="checkbox" name="agree" required /><span>(필수) 예상 비용 안내와 상담 연락을 위한 개인정보 수집·이용에 동의합니다. 항목: 이메일, 고르신 내용. 보유 기간: 3년. 동의하지 않으시면 이 기능 대신 전화(032-343-4658)로 문의하실 수 있습니다. <a href="../privacy.html" target="_blank">자세히 보기</a></span></label>
+<label class="est-agree"><input type="checkbox" name="ad" /><span>(선택) 개발 사례와 제품 소식을 담은 광고성 이메일을 받겠습니다. 동의하지 않아도 금액을 볼 수 있고, 언제든 수신을 거부할 수 있습니다.</span></label>
+<button type="submit" class="btn btn-primary">예상 비용 확인하기</button>
+</form>
+<div class="est-out" id="estOut" aria-live="polite" hidden>
+<p>예상 개발 비용</p>
+<strong id="estSum"></strong>
+<ul id="estRows"></ul>
+<p>참고용 금액이며 견적서가 아닙니다. 기능, 크기, 시제품 수량에 따라 달라집니다. 인증 시험, 금형, 양산 비용은 들어 있지 않습니다.</p>
+<a class="btn" id="estLink" href="../contact.html">이 내용으로 문의하기</a>
+</div>
+<noscript><p>계산 화면을 열 수 없는 브라우저입니다. <a class="s-link" href="../contact.html">문의 양식</a>으로 알려주시면 회신드립니다.</p></noscript>
+</section>
 <h2>개발 비용은 네 덩어리입니다</h2>
 <div class="s-scroll"><table class="s-table"><tr><th scope="col">항목</th><th scope="col">들어가는 것</th><th scope="col">언제 드나</th></tr><tr><th scope="row">개발비</th><td>회로 설계, 기판 설계, 펌웨어, 시험</td><td>한 번</td></tr><tr><th scope="row">시제품 제작비</th><td>기판 제작, 부품, 조립, 3D 프린팅 케이스</td><td>시제품을 만들 때마다</td></tr><tr><th scope="row">양산 준비비</th><td>금형, 검사 도구, 인증 시험</td><td>양산 전</td></tr><tr><th scope="row">양산 단가</th><td>부품, 조립, 검사, 포장</td><td>제품 한 대마다</td></tr></table></div>
 <p>견적서를 비교할 때는 총액보다 <b>어디까지 포함한 금액인지</b>를 먼저 보세요. 부품비와 인증비가 빠진 견적은 싸 보일 수 있습니다.</p>
@@ -99,5 +130,6 @@
 </footer>
 
 <script src="../assets/main.js"></script>
+<script src="../assets/estimate.js?v=1"></script>
 </body>
 </html>
