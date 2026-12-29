@@ -232,3 +232,8 @@ body .p-card .fit img { object-fit: contain; padding: 10px; }
 .inq .btn { border: 0; }
 .inq .btn-ghost { box-shadow: inset 0 0 0 1px #94a3b8; }
 .s-side .s-list + .btn, .s-side p + .btn { margin-top: 16px; }
+.inq[hidden], .send-err[hidden] { display: none; }
+.inq .btn:disabled { opacity: .6; cursor: default; }
+.send-err { margin: 16px 0 0; padding: 14px 16px; background: #fef2f2; color: #991b1b; font-size: 15px; line-height: 1.6; }
+.send-err a { text-decoration: underline; }
+.inq .hp { position: absolute; left: -9999px; }

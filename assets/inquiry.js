@@ -1,10 +1,46 @@
 // 견적 문의 양식: 메일 제목에 분야·예산 표시, 전송 완료 안내
 (function () {
   var form = document.getElementById('inquiryForm');
-  if (form) form.addEventListener('submit', function () {
+  if (form) form.addEventListener('submit', function (e) {
     var pick = function (g) { var e = form.querySelector('[data-g="' + g + '"]:checked'); return e ? e.value : '-'; };
     form.elements._subject.value = form.dataset.subject + ' ' + pick('category') + ' / ' + pick('budget');
+    if (!window.fetch || !window.FormData) return;   // 아주 오래된 브라우저는 예전 방식으로 전송
+    e.preventDefault();
+    send();
   });
+
+  // 페이지를 떠나지 않고 전송. 실패하면 적은 내용을 그대로 두고 다시 보내거나 메일로 연락하게 안내
+  var en = document.documentElement.lang === 'en', busy = false;
+  function send() {
+    if (busy) return;
+    busy = true;
+    var b = form.querySelector('button[type=submit]'), label = b.textContent, err = document.getElementById('sendErr');
+    if (!err) {
+      err = document.createElement('p'); err.id = 'sendErr'; err.className = 'send-err'; err.setAttribute('role', 'alert');
+      b.parentNode.insertBefore(err, b.nextSibling);
+    }
+    err.hidden = true;
+    b.disabled = true; b.textContent = en ? 'Sending…' : '보내는 중…';
+    var data = new FormData(form);
+    data.delete('_next'); data.delete('_captcha');
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, 25000);
+    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: stop ? stop.signal : undefined
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (String(d.success) !== 'true') throw new Error(d.message || 'failed');
+      var msg = document.getElementById('sentMsg');
+      form.hidden = true; form.reset();
+      msg.hidden = false; msg.tabIndex = -1;
+      msg.scrollIntoView({ block: 'center' }); msg.focus({ preventScroll: true });
+      document.dispatchEvent(new CustomEvent('inquiry:sent'));
+    }).catch(function () {
+      err.innerHTML = en
+        ? 'We could not confirm that your inquiry was sent. What you wrote is still here. Please try again, or email <a href="mailto:info@control-bit.com">info@control-bit.com</a>.'
+        : '문의가 전송되었는지 확인하지 못했습니다. 적으신 내용은 그대로 있습니다. 다시 보내시거나 <a href="mailto:info@control-bit.com">info@control-bit.com</a> 또는 032-343-4658로 연락해 주세요.';
+      err.hidden = false;
+    }).then(function () { clearTimeout(timer); busy = false; b.disabled = false; b.textContent = label; });
+  }
   // 홈에서 고른 분야(?c=)와 단계(?s=idea)를 미리 선택하고 다음 질문으로 이동
   var q = new URLSearchParams(location.search);
   var radio = form && Array.prototype.find.call(form.querySelectorAll('[data-k]'), function (e) { return e.dataset.k === q.get('c'); });

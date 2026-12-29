@@ -14,6 +14,8 @@
   // 양식 전송을 마치고 돌아온 경우 = 문의 완료
   if (/[?&]sent=1(&|$)/.test(location.search)) gtag('event', 'generate_lead');
 
+  document.addEventListener('inquiry:sent', function () { gtag('event', 'generate_lead'); });
+
   // 양식 보내기: 고른 분야와 예산만 기록 (이름·이메일·내용은 보내지 않음)
   document.addEventListener('submit', function (e) {
     if (e.target.id !== 'inquiryForm') return;
