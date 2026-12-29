@@ -11,7 +11,8 @@
   if (radio) {
     radio.checked = true;
     if (q.get('s') === 'idea') form.querySelector('[data-g="stage"]').checked = true;
-    radio.closest('fieldset').scrollIntoView({ block: 'start', behavior: 'auto' });
+    radio.dispatchEvent(new Event('change', { bubbles: true }));   // 단계 양식이 관련 실적을 표시하도록 알림
+    (form.querySelector('.step-bar') || radio.closest('fieldset')).scrollIntoView({ block: 'start', behavior: 'auto' });
     form.querySelector('textarea').focus({ preventScroll: true });
   }
   if (q.get('sent') === '1') {

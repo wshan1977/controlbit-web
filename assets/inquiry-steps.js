@@ -72,9 +72,4 @@
   }
   form.addEventListener('change', showProof);
   show(0);
-  // 홈에서 고른 분야는 inquiry.js가 뒤에 채우므로 그다음에 실적과 위치를 맞춤
-  setTimeout(function () {
-    showProof();
-    if (form.querySelector('[data-g="category"]:checked')) bar.scrollIntoView({ block: 'start', behavior: 'auto' });
-  }, 0);
 })();
