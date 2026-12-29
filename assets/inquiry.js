@@ -35,9 +35,14 @@
       msg.scrollIntoView({ block: 'center' }); msg.focus({ preventScroll: true });
       document.dispatchEvent(new CustomEvent('inquiry:sent'));
     }).catch(function () {
-      err.innerHTML = en
-        ? 'We could not confirm that your inquiry was sent. What you wrote is still here. Please try again, or email <a href="mailto:info@control-bit.com">info@control-bit.com</a>.'
-        : '문의가 전송되었는지 확인하지 못했습니다. 적으신 내용은 그대로 있습니다. 다시 보내시거나 <a href="mailto:info@control-bit.com">info@control-bit.com</a> 또는 032-343-4658로 연락해 주세요.';
+      err.innerHTML = (en
+        ? 'We could not confirm that your inquiry was sent. What you wrote is still here. You can send the same details from your own email.<br /><a class="mail-btn">Send by email</a>'
+        : '문의가 전송되었는지 확인하지 못했습니다. 적으신 내용은 그대로 있습니다. 아래 버튼을 누르면 같은 내용이 담긴 메일이 열립니다.<br /><a class="mail-btn">메일로 보내기</a>') +
+        '<span>' + (en ? 'Or write to info@control-bit.com, +82-32-343-4658' : '메일이 열리지 않으면 info@control-bit.com 또는 032-343-4658로 연락해 주세요.') + '</span>';
+      var lines = [];
+      data.forEach(function (v, k) { if (k.charAt(0) !== '_' && v) lines.push(k + ': ' + v); });
+      err.querySelector('.mail-btn').href = 'mailto:info@control-bit.com?subject=' + encodeURIComponent(form.elements._subject.value) +
+        '&body=' + encodeURIComponent(lines.join('\r\n').slice(0, 1200));
       err.hidden = false;
     }).then(function () { clearTimeout(timer); busy = false; b.disabled = false; b.textContent = label; });
   }

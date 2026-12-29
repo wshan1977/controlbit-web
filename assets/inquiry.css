@@ -237,3 +237,5 @@ body .p-card .fit img { object-fit: contain; padding: 10px; }
 .send-err { margin: 16px 0 0; padding: 14px 16px; background: #fef2f2; color: #991b1b; font-size: 15px; line-height: 1.6; }
 .send-err a { text-decoration: underline; }
 .inq .hp { position: absolute; left: -9999px; }
+.send-err .mail-btn { display: inline-block; margin: 12px 0 10px; padding: 12px 20px; background: #991b1b; color: #fff; font-weight: 700; text-decoration: none; }
+.send-err span { display: block; }
