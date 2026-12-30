@@ -20,6 +20,7 @@ products/
   locationx.html        LocationX Locator
   cb-uwb-anchor.html    CB-UWB Anchor
   moreco3.html          Moreco3 Serial (AHRS)
+cases/                   개발 사례 페이지 (도어락, 기저귀 알람, 헬스 밴드)
 guides/                  기술 안내 글 (BLE, 비콘, AoA, 무선충전)
 post/, product-page/     예전 Wix 주소를 새 페이지로 넘기는 파일 (지우지 말 것)
 llms.txt                 AI 검색용 회사 요약

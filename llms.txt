@@ -23,6 +23,11 @@
 - [BLE AoA·AoD 실내 측위](https://www.control-bit.com/guides/ble-aoa-aod.html)
 - [무선충전 원리와 방식](https://www.control-bit.com/guides/wireless-charging.html)
 
+## 개발 사례
+- [BLE 스마트 도어락 개발 사례](https://www.control-bit.com/cases/smart-door-lock.html)
+- [기저귀 알람 개발 사례 (BLE 온습도 센서)](https://www.control-bit.com/cases/diaper-alarm.html)
+- [모션인식 헬스 밴드 개발 사례 (IMU 운동 카운팅)](https://www.control-bit.com/cases/motion-health-band.html)
+
 ## 회사
 - [회사소개](https://www.control-bit.com/about.html)
 - [개발 실적](https://www.control-bit.com/portfolio.html)
