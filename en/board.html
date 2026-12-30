@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/e7633d_7cc44a5e064d4cef8a2fc5eae155e311.png" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="../assets/style.css" />
-<link rel="stylesheet" href="../assets/inquiry.css?v=17" />
+<link rel="stylesheet" href="../assets/inquiry.css?v=19" />
 <script src="../assets/analytics.js?v=4"></script>
 <!-- seo -->
 <link rel="canonical" href="https://www.control-bit.com/en/board.html" />
@@ -82,6 +82,13 @@
           <p class="hint">One or two sentences is enough.</p>
           <textarea id="f-app" name="Product" required placeholder="e.g. A wristband that shows where residents are in a care home. Staff currently check in person."></textarea>
         </div>
+        <div class="field file-field" id="fileField" hidden>
+          <span class="lb" id="fileLb">Attach a spec or RFQ <span class="opt">(optional)</span></span>
+          <p class="hint" id="fileHint">Up to 5 files, 10 MB in total: PDF, Office, HWP, images, drawings or ZIP.</p>
+          <label class="file-btn"><input type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.hwp,.hwpx,.txt,.csv,.jpg,.jpeg,.png,.gif,.webp,.heic,.zip,.dwg,.dxf,.step,.stp,.stl" aria-describedby="fileLb fileHint" />Choose files</label>
+          <ul></ul>
+          <p class="file-err" role="alert" hidden></p>
+        </div>
         <fieldset>
           <legend>Where are you now? <span class="opt">(optional)</span></legend>
           <div class="chips">
@@ -122,7 +129,7 @@
           <div class="field"><label class="lb" for="f-name">Name / Company <span class="opt">(optional)</span></label><input id="f-name" type="text" name="Name/Company" placeholder="John Doe / Acme Inc." /></div>
           <div class="field"><label class="lb" for="f-tel">Phone <span class="opt">(optional)</span></label><input id="f-tel" type="tel" name="Phone" autocomplete="tel" /></div>
         </div>
-        <label class="agree"><input type="checkbox" name="Consent" value="Agreed" required /><span>I agree to the collection and use of my personal data for this inquiry (required: email; optional: name/company, phone; kept for 3 years). You may decline, but we then cannot accept this form; please call us instead. <a href="../privacy.html" target="_blank">Privacy policy (Korean)</a></span></label>
+        <label class="agree"><input type="checkbox" name="Consent" value="Agreed" required /><span>I agree to the collection and use of my personal data for this inquiry (required: email; optional: name/company, phone, attached files; kept for 3 years). You may decline, but we then cannot accept this form; please call us instead. <a href="../privacy.html" target="_blank">Privacy policy (Korean)</a></span></label>
         <button type="submit" class="btn btn-primary">Check if it fits my budget</button>
         <p class="hint" style="margin: 12px 0 0;">If you leave the phone field empty, we will reply by email only.</p>
       </form>
@@ -141,7 +148,8 @@
 </footer>
 
 <script src="../assets/main.js"></script>
-<script src="../assets/inquiry-steps.js?v=4"></script>
-<script src="../assets/inquiry.js?v=8"></script>
+<script src="../assets/inquiry-steps.js?v=5"></script>
+<script src="../assets/inquiry-files.js?v=1"></script>
+<script src="../assets/inquiry.js?v=9"></script>
 </body>
 </html>

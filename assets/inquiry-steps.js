@@ -18,7 +18,7 @@
   var parts = Array.prototype.filter.call(form.children, function (el) { return el.type !== 'hidden' && el.name !== 'botcheck'; });
   var steps = [0, 1, 2].map(function () { var d = document.createElement('div'); d.className = 'step-in'; return d; });
   parts.forEach(function (el) {
-    var i = has(el, 'category') || el.querySelector('#f-app') ? 0 : (has(el, 'stage') || has(el, 'budget') || has(el, 'when') ? 1 : 2);
+    var i = has(el, 'category') || el.querySelector('#f-app') || el.id === 'fileField' ? 0 : (has(el, 'stage') || has(el, 'budget') || has(el, 'when') ? 1 : 2);
     steps[i].appendChild(el);
   });
 

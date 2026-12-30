@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/e7633d_7cc44a5e064d4cef8a2fc5eae155e311.png" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="assets/style.css" />
-<link rel="stylesheet" href="assets/inquiry.css?v=17" />
+<link rel="stylesheet" href="assets/inquiry.css?v=19" />
 <script src="assets/analytics.js?v=4"></script>
 <script src="assets/lang-bar.js?v=1"></script>
 <!-- seo -->
@@ -83,6 +83,13 @@
           <p class="hint">한두 줄이면 충분합니다. 기술 용어를 몰라도 괜찮습니다.</p>
           <textarea id="f-app" name="만들려는 제품" required placeholder="예) 요양원에서 어르신 위치를 확인하는 손목밴드. 지금은 직원이 직접 돌아다니며 확인하고 있어요."></textarea>
         </div>
+        <div class="field file-field" id="fileField" hidden>
+          <span class="lb" id="fileLb">사양서·견적요청서 첨부 <span class="opt">(선택)</span></span>
+          <p class="hint" id="fileHint">PDF, 한글, 워드, 엑셀, 사진, 도면, ZIP을 5개까지, 합계 10MB까지 첨부할 수 있습니다.</p>
+          <label class="file-btn"><input type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.hwp,.hwpx,.txt,.csv,.jpg,.jpeg,.png,.gif,.webp,.heic,.zip,.dwg,.dxf,.step,.stp,.stl" aria-describedby="fileLb fileHint" />파일 고르기</label>
+          <ul></ul>
+          <p class="file-err" role="alert" hidden></p>
+        </div>
         <fieldset>
           <legend>지금 어느 단계인가요? <span class="opt">(선택)</span></legend>
           <div class="chips">
@@ -123,7 +130,7 @@
           <div class="field"><label class="lb" for="f-name">성함 / 회사명 <span class="opt">(선택)</span></label><input id="f-name" type="text" name="성함/회사명" placeholder="홍길동 / (주)OO테크" /></div>
           <div class="field"><label class="lb" for="f-tel">연락처 <span class="opt">(선택)</span></label><input id="f-tel" type="tel" name="연락처" autocomplete="tel" /></div>
         </div>
-        <label class="agree"><input type="checkbox" name="개인정보 동의" value="동의" required /><span>견적 상담을 위한 개인정보 수집·이용에 동의합니다. (필수: 이메일 / 선택: 성함·회사명, 연락처 · 보유 기간 3년) 동의하지 않으실 수 있으나, 이 경우 양식 접수가 어려워 전화로 문의해 주셔야 합니다. <a href="privacy.html" target="_blank">자세히 보기</a></span></label>
+        <label class="agree"><input type="checkbox" name="개인정보 동의" value="동의" required /><span>견적 상담을 위한 개인정보 수집·이용에 동의합니다. (필수: 이메일 / 선택: 성함·회사명, 연락처, 첨부파일 · 보유 기간 3년) 동의하지 않으실 수 있으나, 이 경우 양식 접수가 어려워 전화로 문의해 주셔야 합니다. <a href="privacy.html" target="_blank">자세히 보기</a></span></label>
         <button type="submit" class="btn btn-primary">내 예산으로 가능한지 확인하기</button>
         <p class="hint" style="margin: 12px 0 0;">전화번호를 남기지 않으시면 이메일로만 회신드립니다.</p>
       </form>
@@ -135,7 +142,7 @@
     <div class="contact-grid">
       <div class="contact-card reveal">
         <h3>이메일</h3>
-        <p>사양서·도면 등 첨부 자료가 있다면 이메일로 보내주세요.</p>
+        <p>사양서·도면은 위 문의 양식에 첨부하실 수 있습니다. 10MB가 넘는 자료는 이메일로 보내주세요.</p>
         <a class="big" href="mailto:info@control-bit.com">info@control-bit.com</a>
       </div>
       <div class="contact-card reveal">
@@ -167,8 +174,9 @@
 </footer>
 
 <script src="assets/main.js"></script>
-<script src="assets/inquiry-steps.js?v=4"></script>
-<script src="assets/inquiry.js?v=8"></script>
+<script src="assets/inquiry-steps.js?v=5"></script>
+<script src="assets/inquiry-files.js?v=1"></script>
+<script src="assets/inquiry.js?v=9"></script>
 <script src="assets/estimate.js?v=2"></script>
 </body>
 </html>

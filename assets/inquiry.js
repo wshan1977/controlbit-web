@@ -20,20 +20,37 @@
       b.parentNode.insertBefore(err, b.nextSibling);
     }
     err.hidden = true;
-    b.disabled = true; b.textContent = en ? 'Sending…' : '보내는 중…';
+    var withFile = window.inquiryFiles && window.inquiryFiles.count();
+    b.disabled = true; b.textContent = withFile ? (en ? 'Sending files… please keep this page open' : '파일 보내는 중… 창을 닫지 마세요') : (en ? 'Sending…' : '보내는 중…');
     var data = new FormData(form);
     data.delete('redirect');
     // 한글 항목 이름이 깨지지 않게 JSON으로 보냄. 비어 있는 항목은 뺌
     var json = {};
     data.forEach(function (v, k) { if (v) json[k] = v; });
-    var stop = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (stop) stop.abort(); }, 25000);
-    fetch(form.action, {
-      method: 'POST', body: JSON.stringify(json), headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: stop ? stop.signal : undefined
+    var stop, timer, up = window.inquiryFiles, fileBad = false;
+    var val = function (id) { var e = document.getElementById(id); return e ? e.value : ''; };
+    // 파일을 먼저 보내고, 실패해도 문의 글은 그대로 보냄
+    (up && up.count() ? up.send({ email: val('f-email'), name: val('f-name'), tel: val('f-tel'), product: val('f-app'), hp: form.elements.botcheck.checked ? '1' : '' }) : Promise.resolve(null)).then(function (ok) {
+      if (ok !== null) {
+        fileBad = !ok;
+        json[en ? 'Attachments' : '첨부파일'] = up.names() + (ok ? ' - 따로 온 메일에 있음' : ' - 전송 실패, 고객에게 메일로 요청함');
+      }
+      stop = window.AbortController ? new AbortController() : null;
+      timer = setTimeout(function () { if (stop) stop.abort(); }, 25000);
+      return fetch(form.action, {
+        method: 'POST', body: JSON.stringify(json), headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: stop ? stop.signal : undefined
+      });
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (String(d.success) !== 'true') throw new Error(d.message || 'failed');
       var msg = document.getElementById('sentMsg');
       form.hidden = true; form.reset();
+      if (fileBad) {
+        var p = document.createElement('p'); p.className = 'sent-file';
+        p.innerHTML = en ? 'Your files could not be confirmed as delivered. Please email them to <a href="mailto:info@control-bit.com">info@control-bit.com</a>.'
+          : '문의 글은 접수되었지만 첨부파일은 전달을 확인하지 못했습니다. 파일을 <a href="mailto:info@control-bit.com">info@control-bit.com</a>으로 보내 주세요.';
+        msg.appendChild(p);
+      }
+      if (up) up.clear();
       msg.hidden = false; msg.tabIndex = -1;
       msg.scrollIntoView({ block: 'center' }); msg.focus({ preventScroll: true });
       document.dispatchEvent(new CustomEvent('inquiry:sent'));
