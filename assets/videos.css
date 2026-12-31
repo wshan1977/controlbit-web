@@ -1,0 +1,21 @@
+/* 홈 화면 "영상으로 보기" */
+.videos { padding-bottom: 24px; }
+.vid-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; }
+.vid-head .sec-desc { margin-bottom: 24px; }
+.vid-more { font-size: 15px; font-weight: 600; color: var(--blue); }
+.vid-more:hover { text-decoration: underline; }
+.vid-list { display: flex; gap: 24px; }
+.vid { width: 250px; flex: none; }
+.vid-play { position: relative; display: block; aspect-ratio: 9 / 16; background: var(--navy-dark); overflow: hidden; }
+.vid-play img, .vid-play iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.vid-btn { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; background: var(--navy); transition: background 0.15s; }
+.vid-btn::after { content: ''; position: absolute; left: 25px; top: 20px; border: solid transparent; border-width: 12px 0 12px 19px; border-left-color: #fff; }
+.vid-play:hover .vid-btn { background: var(--blue); }
+.vid-play:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.vid-time { position: absolute; right: 10px; bottom: 10px; padding: 2px 8px; background: rgba(6, 26, 48, 0.85); color: #fff; font-size: 13px; font-weight: 600; }
+.vid h3 { font-size: 17px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; margin: 16px 0 6px; }
+.vid p { font-size: 14px; color: var(--text-light); }
+@media (max-width: 1040px) {
+  .vid-in { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .vid-list { overflow-x: auto; margin: 0 -24px; padding: 4px 24px 12px; gap: 16px; }
+}

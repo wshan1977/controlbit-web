@@ -26,6 +26,9 @@
   // 양식의 몇 단계까지 갔는지
   document.addEventListener('inquiry:step', function (e) { gtag('event', 'inquiry_step', { step: e.detail }); });
 
+  // 홈 화면에서 재생한 영상 (개인정보 보호정책 시행일 2027-01-08부터 기록)
+  document.addEventListener('video:play', function (e) { if (Date.now() >= Date.parse('2027-01-08T00:00:00+09:00')) gtag('event', 'video_play', { video_id: e.detail }); });
+
   // 문의로 이어지는 클릭
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
